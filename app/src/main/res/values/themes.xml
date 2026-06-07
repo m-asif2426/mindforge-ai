@@ -62,10 +62,44 @@
         <item name="bottomSheetStyle">@style/Widget.Material3.BottomSheet.Modal</item>
         <item name="android:windowIsFloating">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="behavior_peekHeight">600dp</item>
+        <item name="behavior_skipCollapsed">true</item>
     </style>
 
     <style name="ChatFabShape" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="MindForge_Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/brand_purple</item>
+        <item name="colorOnPrimary">@color/text_on_brand</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_main</item>
+        <item name="dialogCornerRadius">24dp</item>
+        <item name="android:textColorPrimary">@color/text_main</item>
+        <item name="android:background">@color/surface_card</item>
+        <item name="buttonBarPositiveButtonStyle">@style/DialogButton_Positive</item>
+        <item name="buttonBarNegativeButtonStyle">@style/DialogButton_Negative</item>
+        <item name="buttonBarNeutralButtonStyle">@style/DialogButton_Neutral</item>
+    </style>
+
+    <style name="DialogButton_Positive" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/brand_purple</item>
+        <item name="rippleColor">@color/brand_purple_alpha15</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="DialogButton_Negative" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/text_sub</item>
+        <item name="rippleColor">@color/brand_purple_alpha15</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="DialogButton_Neutral" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/text_sub</item>
+        <item name="rippleColor">@color/brand_purple_alpha15</item>
+        <item name="android:textSize">14sp</item>
     </style>
 </resources>

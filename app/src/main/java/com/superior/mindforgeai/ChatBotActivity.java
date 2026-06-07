@@ -51,6 +51,12 @@ public class ChatBotActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Apply dark/light mode before inflation
+        SharedPreferences prefs = getSharedPreferences("MindForgePrefs", MODE_PRIVATE);
+        boolean isDark = prefs.getBoolean("darkMode", false);
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+                isDark ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+                       : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chatbot);
 
@@ -86,17 +92,18 @@ public class ChatBotActivity extends AppCompatActivity {
     }
 
     private void runEntranceAnimations() {
-        Animation fallDown = AnimationUtils.loadAnimation(this, R.anim.fall_down);
-        View titleParent = (View) findViewById(R.id.tvChatTitle).getParent();
-        if (titleParent != null) {
-            titleParent.startAnimation(fallDown);
-        }
-        
-        View inputContainer = (View) etInput.getParent();
-        if (inputContainer != null) {
-            inputContainer.setTranslationY(100f);
-            inputContainer.animate().translationY(0f).setDuration(500).start();
-        }
+        try {
+            Animation fallDown = AnimationUtils.loadAnimation(this, R.anim.fall_down);
+            TextView tvTitle = findViewById(R.id.tvChatTitle);
+            if (tvTitle != null && tvTitle.getParent() instanceof View) {
+                ((View) tvTitle.getParent()).startAnimation(fallDown);
+            }
+            if (etInput != null && etInput.getParent() instanceof View) {
+                View inputContainer = (View) etInput.getParent();
+                inputContainer.setTranslationY(100f);
+                inputContainer.animate().translationY(0f).setDuration(500).start();
+            }
+        } catch (Exception ignored) {}
     }
 
     private void sendMessage() {
@@ -196,23 +203,23 @@ public class ChatBotActivity extends AppCompatActivity {
         });
     }
 
-    static class ChatMessage {
-        String text;
-        boolean isUser;
+    public static class ChatMessage {
+        public String text;
+        public boolean isUser;
 
-        ChatMessage(String text, boolean isUser) {
+        public ChatMessage(String text, boolean isUser) {
             this.text = text;
             this.isUser = isUser;
         }
     }
 
-    class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ViewHolder> {
+    public static class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ViewHolder> {
         private static final int TYPE_USER = 0;
         private static final int TYPE_BOT = 1;
 
         private List<ChatMessage> items;
 
-        ChatAdapter(List<ChatMessage> items) { this.items = items; }
+        public ChatAdapter(List<ChatMessage> items) { this.items = items; }
 
         @Override
         public int getItemViewType(int position) {
@@ -233,7 +240,12 @@ public class ChatBotActivity extends AppCompatActivity {
 
         @Override
         public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-            holder.tvText.setText(items.get(position).text);
+            String text = items.get(position).text;
+            if (items.get(position).isUser) {
+                holder.tvText.setText(text);
+            } else {
+                holder.tvText.setText(MarkdownRenderer.render(text));
+            }
             
             // Animate only the last inserted item
             if (position == items.size() - 1) {
@@ -246,9 +258,9 @@ public class ChatBotActivity extends AppCompatActivity {
         @Override
         public int getItemCount() { return items.size(); }
 
-        class ViewHolder extends RecyclerView.ViewHolder {
-            TextView tvText;
-            ViewHolder(@NonNull View itemView) {
+        public static class ViewHolder extends RecyclerView.ViewHolder {
+            public TextView tvText;
+            public ViewHolder(@NonNull View itemView) {
                 super(itemView);
                 tvText = itemView.findViewById(R.id.tvChatMessage);
             }

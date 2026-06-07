@@ -1,14 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:clipToPadding="false"
-    android:padding="20dp"
-    android:scrollbars="none">
+    android:layout_height="match_parent">
 
+    <!-- Scrollable content area -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/explanationScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="120dp"
+        android:paddingTop="20dp"
+        android:paddingHorizontal="20dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/explanationContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Inline "Add Section" floating panel at bottom -->
     <LinearLayout
-        android:id="@+id/explanationContainer"
+        android:id="@+id/addSectionPanel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical" />
-</androidx.core.widget.NestedScrollView>
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="@color/surface_card"
+        android:elevation="16dp"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp">
+
+        <!-- Panel title row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="✦  Add Section"
+                android:textColor="@color/brand_purple"
+                android:textSize="15sp"
+                android:fontFamily="sans-serif-black" />
+
+            <ImageButton
+                android:id="@+id/btnClosePanelExplanation"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                app:tint="@color/text_sub"
+                android:contentDescription="Close" />
+
+        </LinearLayout>
+
+        <!-- Input field for heading/topic -->
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etInlineQuery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/glass_input_bg"
+            android:backgroundTint="@color/surface_input"
+            android:hint="What should this section be about? (e.g. Key Benefits)"
+            android:textColor="@color/text_main"
+            android:textColorHint="@color/text_hint"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:maxLines="3"
+            android:inputType="textMultiLine"
+            android:imeOptions="actionDone" />
+
+        <!-- Action buttons row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp"
+            android:gravity="end">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnWriteOwn"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:text="Write"
+                android:textColor="@color/brand_purple"
+                android:textSize="13sp"
+                android:layout_marginEnd="10dp"
+                app:strokeColor="@color/brand_purple"
+                app:cornerRadius="22dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGenerateAI"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:text="✦  Generate"
+                android:textColor="@color/text_on_brand"
+                android:textSize="13sp"
+                app:cornerRadius="22dp"
+                app:backgroundTint="@color/brand_purple"
+                app:icon="@drawable/ic_ai_spark"
+                app:iconTint="@color/text_on_brand"
+                app:iconSize="16dp"
+                app:iconPadding="6dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- FAB: Add Section trigger -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabAddSection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="20dp"
+        android:text="+ Add Section"
+        android:textColor="@color/brand_purple"
+        android:textSize="13sp"
+        app:backgroundTint="@color/surface_card"
+        app:strokeColor="@color/brand_purple"
+        app:strokeWidth="2dp"
+        app:elevation="6dp"
+        android:contentDescription="Add Section" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
